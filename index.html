@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+  <title>FOGMATE AI | Winter Road Intelligence</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#dashboard">
+    <h2>FOGMATE <span>AI</span></h2>
+    <small>WINTER ROAD INTELLIGENCE</small>
+  </a>
+  <button class="menu-btn" id="menuButton" aria-label="Toggle navigation">☰</button>
+  <nav id="mainNav">
+    <a href="#dashboard" data-en="Dashboard" data-ta="முகப்பு">Dashboard</a>
+    <a href="#simulator" data-en="Simulator" data-ta="சிமுலேட்டர்">Simulator</a>
+    <a href="#detection" data-en="Detection" data-ta="கண்டறிதல்">Detection</a>
+    <a href="#analysis" data-en="Risk Analysis" data-ta="ஆபத்து ஆய்வு">Risk Analysis</a>
+    <a href="#location" data-en="Live Location" data-ta="நேரடி இடம்">Live Location</a>
+    <a href="#fogmap" data-en="Fog Map" data-ta="மூடுபனி வரைபடம்">Fog Map</a>
+    <a href="#history" data-en="Alert History" data-ta="எச்சரிக்கை வரலாறு">Alert History</a>
+    <a href="#sensors" data-en="Sensor Health" data-ta="சென்சார் நிலை">Sensor Health</a>
+    <a href="#reports" data-en="Reports" data-ta="அறிக்கைகள்">Reports</a>
+    <a href="#settings" data-en="Settings" data-ta="அமைப்புகள்">Settings</a>
+  </nav>
+</header>
+
+<main>
+<section id="dashboard" class="section">
+  <p class="eyebrow">WINTER ROAD INTELLIGENCE SYSTEM</p>
+  <h1>FOGMATE AI Dashboard</h1>
+  <p class="description">An interactive prototype for exploring winter road and low-visibility conditions.</p>
+  <div class="stats">
+    <article class="card"><p>Temperature</p><h2 id="tempValue">12°C</h2><small>Demo input</small></article>
+    <article class="card"><p>Humidity</p><h2 id="humidityValue">86%</h2><small>Demo input</small></article>
+    <article class="card"><p>Visibility</p><h2 id="visibilityValue">150 m</h2><small>Demo input</small></article>
+    <article class="card"><p>Winter Risk</p><h2 id="dashboardRisk">HIGH</h2><small>Illustrative score</small></article>
+  </div>
+  <div class="two-col">
+    <div class="panel">
+      <h2>System Status</h2>
+      <div class="status-row"><span>Simulation Engine</span><strong class="green">ACTIVE</strong></div>
+      <div class="status-row"><span>Environmental Monitoring</span><strong class="cyan">DEMO READY</strong></div>
+      <div class="status-row"><span>Risk Assessment</span><strong id="systemStatus">HIGH RISK</strong></div>
+      <div class="status-row"><span>GPS</span><strong id="gpsStatus">NOT CONNECTED</strong></div>
+      <p class="note">Prototype mode. Values are simulated unless a feature explicitly uses your browser's GPS permission.</p>
+    </div>
+    <div class="panel">
+      <h2>Quick Overview</h2>
+      <p class="muted">Change the inputs in the simulator to update the dashboard and illustrative risk result.</p>
+      <a class="action-link" href="#simulator">Open road simulator →</a>
+      <a class="action-link" href="#location">Set up live location →</a>
+    </div>
+  </div>
+</section>
+
+<section id="simulator" class="section">
+  <p class="eyebrow">INTERACTIVE CONTROL CENTRE</p><h1>Winter Road Simulator</h1>
+  <p class="description">Adjust demo conditions and observe how the illustrative risk output changes. This is not driving guidance.</p>
+  <div class="sim-grid">
+    <div class="panel">
+      <h2>Vehicle & Road Inputs</h2>
+      <label>Vehicle Speed: <strong id="speedText">60 km/h</strong></label><input type="range" id="speed" min="0" max="120" value="60" step="5">
+      <label>Road Condition</label><select id="road"><option value="clear">Clear Road</option><option value="foggy" selected>Foggy Road</option><option value="wet">Wet Road</option><option value="icy">Icy Road (Simulated)</option></select>
+      <label>Fog Density: <strong id="fogText">75%</strong></label><input type="range" id="fog" min="0" max="100" value="75">
+      <label>Visibility: <strong id="visibilityText">150 m</strong></label><input type="range" id="visibility" min="50" max="1000" value="150" step="50">
+      <label>Temperature: <strong id="tempText">12°C</strong></label><input type="range" id="temperature" min="-5" max="35" value="12">
+      <label>Humidity: <strong id="humidityText">86%</strong></label><input type="range" id="humidity" min="20" max="100" value="86">
+      <label>Light Intensity: <strong id="lightText">35 lux</strong></label><input type="range" id="light" min="0" max="500" value="35" step="5">
+    </div>
+    <div class="panel">
+      <h2>AI & Sensor Inputs</h2>
+      <label>Headlight Glare</label><select id="glare"><option value="low">Low</option><option value="medium">Medium</option><option value="high" selected>High</option></select>
+      <label>Windshield Condensation</label><select id="condensation"><option value="none">None</option><option value="moderate">Moderate</option><option value="high" selected>High</option></select>
+      <label>Pedestrian Detection</label><select id="pedestrian"><option value="none">None detected</option><option value="one" selected>Pedestrian detected</option><option value="multiple">Multiple pedestrians</option></select>
+      <label>Vehicle Detection</label><select id="vehicles"><option value="none">None detected</option><option value="few" selected>Few vehicles</option><option value="many">Multiple vehicles</option></select>
+      <label>Lane Visibility</label><select id="lane"><option value="clear">Clear</option><option value="partial" selected>Partially visible</option><option value="poor">Poor</option></select>
+      <label>Sensor Confidence: <strong id="confidenceText">85%</strong></label><input type="range" id="confidence" min="0" max="100" value="85">
+      <label>Driver Attention (Demo Input)</label><select id="attention"><option value="normal">Normal</option><option value="reduced" selected>Reduced</option></select>
+      <button id="resetButton" class="secondary-btn">Reset Demo Inputs</button>
+    </div>
+  </div>
+</section>
+
+<section id="detection" class="section">
+  <p class="eyebrow">OBJECT RECOGNITION MODULE</p><h1>Object Detection</h1>
+  <p class="description">Illustrative detection status based on selected simulator inputs. No live camera model is connected yet.</p>
+  <div class="stats three">
+    <article class="card"><p>Pedestrians</p><h2 id="pedResult">01</h2></article>
+    <article class="card"><p>Vehicles</p><h2 id="vehicleResult">FEW</h2></article>
+    <article class="card"><p>Lane Status</p><h2 id="laneResult">PARTIAL</h2></article>
+  </div>
+  <div class="panel">
+    <h2>Image Processing Status</h2>
+    <div class="status-row"><span>Object Detection Module</span><strong class="orange">SIMULATED</strong></div>
+    <div class="status-row"><span>Image Processing</span><strong>DEMO MODE</strong></div>
+    <div class="status-row"><span>Detection Framework</span><strong>YOLO – PLANNED</strong></div>
+  </div>
+</section>
+
+<section id="analysis" class="section">
+  <p class="eyebrow">MULTI-FACTOR ASSESSMENT</p><h1>Winter Risk Analysis</h1>
+  <div class="panel">
+    <div class="risk-display"><div><p>Current Simulated Risk</p><h2 id="riskOutput">HIGH</h2></div><div class="risk-icon">!</div></div>
+    <div class="risk-bar"><div id="riskBar"></div></div><p id="riskScore">Illustrative risk score: 75 / 100</p>
+    <h3 class="subheading">System Alert</h3><div id="alertBox" class="alert-box">High simulated winter risk detected.</div>
+    <h3 class="subheading">Input Summary</h3><div id="summary">Waiting for inputs...</div>
+    <p class="note">Experimental rule-based demo only. Not a validated AI model, certified visibility measurement or real-world driving assessment.</p>
+  </div>
+</section>
+
+<section id="location" class="section">
+  <p class="eyebrow">POSITION AWARENESS</p><h1>Live GPS Location</h1>
+  <p class="description">Use your browser's location permission to show your current position on the map.</p>
+  <div class="panel">
+    <div class="button-row"><button id="locateButton">Detect My Location</button><button id="clearLocation" class="secondary-btn">Clear Location</button></div>
+    <div class="stats three compact">
+      <article class="card"><p>Location Status</p><h2 id="locationStatus">Not detected</h2></article>
+      <article class="card"><p>Latitude</p><h2 id="latitudeValue">—</h2></article>
+      <article class="card"><p>Longitude</p><h2 id="longitudeValue">—</h2></article>
+    </div>
+    <p id="locationMessage" class="note">Location access requires your permission and usually works on HTTPS or localhost. No location is stored by this demo.</p>
+    <div id="locationMap" class="map"></div>
+  </div>
+</section>
+
+<section id="fogmap" class="section">
+  <p class="eyebrow">GEOGRAPHIC VISUALIZATION</p><h1>Fog Zone Map</h1>
+  <p class="description">Illustrative sample markers only. They do not represent verified live fog reports.</p>
+  <div class="panel"><div id="fogMap" class="map"></div><p class="note">Map tiles require an internet connection. Sample markers are labelled as demo zones.</p></div>
+</section>
+
+<section id="history" class="section">
+  <p class="eyebrow">EVENT LOG</p><h1>Alert History</h1>
+  <p class="description">Risk-level changes during this browser session are listed below.</p>
+  <div class="panel">
+    <div class="button-row"><button id="clearHistory" class="secondary-btn">Clear History</button></div>
+    <div class="table-wrap"><table><thead><tr><th>Time</th><th>Risk</th><th>Score</th><th>Demo condition</th></tr></thead><tbody id="historyBody"><tr><td colspan="4">No alerts recorded yet.</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section id="sensors" class="section">
+  <p class="eyebrow">DEVICE READINESS</p><h1>Sensor Health Monitor</h1>
+  <p class="description">Prototype readiness display. Statuses below are placeholders until the physical devices are connected and checked.</p>
+  <div class="stats three">
+    <article class="card"><p>BME280</p><h2 class="orange">DEMO</h2><small>Temperature & humidity</small></article>
+    <article class="card"><p>BH1750</p><h2 class="orange">DEMO</h2><small>Ambient light</small></article>
+    <article class="card"><p>USB Camera</p><h2 class="orange">PLANNED</h2><small>Image input</small></article>
+  </div>
+  <div class="panel">
+    <div class="status-row"><span>ESP32 connection</span><strong class="orange">NOT CONNECTED</strong></div>
+    <div class="status-row"><span>Environmental sensors</span><strong class="orange">SIMULATED</strong></div>
+    <div class="status-row"><span>Camera / YOLO pipeline</span><strong class="orange">PLANNED</strong></div>
+    <div class="status-row"><span>OLED / Buzzer</span><strong class="orange">PLANNED</strong></div>
+  </div>
+</section>
+
+<section id="reports" class="section">
+  <p class="eyebrow">SESSION EXPORT</p><h1>Report Generation</h1>
+  <p class="description">Download a text report containing the current demo inputs, illustrative risk result and GPS status.</p>
+  <div class="panel">
+    <h2>Current Demo Report</h2><p class="muted">The report is generated locally in your browser. It does not certify road conditions.</p>
+    <button id="downloadReport">Download Demo Report (.txt)</button>
+    <p id="reportMessage" class="note" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="settings" class="section">
+  <p class="eyebrow">APPLICATION PREFERENCES</p><h1>Settings</h1>
+  <div class="panel">
+    <h2>Language</h2><p class="muted">Switch the navigation labels between English and Tamil. Main technical controls remain in English in this prototype.</p>
+    <div class="button-row"><button id="englishButton" class="secondary-btn">English</button><button id="tamilButton" class="secondary-btn">தமிழ்</button></div>
+    <h2 class="subheading">Prototype Information</h2>
+    <div class="status-row"><span>Application</span><strong>FOGMATE AI</strong></div>
+    <div class="status-row"><span>Mode</span><strong>INTERACTIVE PROTOTYPE</strong></div>
+    <div class="status-row"><span>Live hardware</span><strong>NOT CONNECTED</strong></div>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <p class="eyebrow">ABOUT OUR PROJECT</p><h1>About FOGMATE AI</h1>
+  <div class="panel">
+    <h2>AI-Powered Winter Road Intelligence</h2>
+    <p>FOGMATE AI is a prototype concept designed to demonstrate winter road condition monitoring, fog-like condition analysis, object detection and combined risk assessment for Indian road environments. It is designed to provide information and alerts, not to control a vehicle.</p>
+    <h3 class="subheading">Technology Stack</h3>
+    <div class="tech-list"><span>Python</span><span>OpenCV</span><span>YOLO</span><span>ESP32</span><span>BME280</span><span>BH1750</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Leaflet Map</span></div>
+    <p class="note">This website currently uses simulated inputs. Hardware integration and actual AI processing are separate development stages.</p>
+  </div>
+</section>
+</main>
+<footer><h2>FOGMATE AI</h2><p>Winter Road Intelligence | Interactive Project Demo</p><small>© 2026 FOGMATE AI · Prototype demonstration only</small></footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
